@@ -18,7 +18,7 @@
 
 ## 实施与验证
 
-- [ ] 写出 `skills/brief-first/SKILL.md`，定义候选问题的筛选、排序、预算和交付简报。
-- [ ] 在 `evals/README.md` 提供分离的测试输入与判据，包含研究与软件实例。将输入和 Skill 单独交给独立会话，记录结果。
-- [ ] 写出中文 `README.md`、两段对话与 MIT `LICENSE`。从临时目录按文档安装并检查复制后的 Skill。
-- [ ] 验证 frontmatter、文档链接与提交文件。创建公开 GitHub 仓库并从远端读回版本。
+- [x] 写出 `skills/brief-first/SKILL.md`，定义候选问题的筛选、排序、预算和交付简报。
+- [x] 在 `evals/README.md` 提供分离的测试输入与判据，包含研究与软件实例。将输入和 Skill 单独交给独立会话，记录结果。
+- [x] 写出中文 `README.md`、两段对话与 MIT `LICENSE`。从临时目录按文档安装并检查复制后的 Skill。
+- [x] 验证 frontmatter、文档链接与提交文件。创建公开 GitHub 仓库并从远端读回版本。

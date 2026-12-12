@@ -22,6 +22,10 @@ Order what remains by the consequence of guessing wrong. A decision that invalid
 - **Adapt.** Update all affected decisions after each reply, then rank the remaining gaps again. A correction replaces the earlier requirement. “You decide” delegates that choice. “I don't know” leaves an uncertainty. Choose a reversible fallback when the user has delegated it or the stakes are low. Preserve material unknowns that require evidence or user authority.
 - **Stop early.** As soon as the deliverable and its acceptance can be described with no consequential ambiguity left, close the interview, even with zero questions used. Close immediately at the cap or on a request to stop asking. Omit closing confirmation questions and invitations disguised as questions. The user can reopen the interview and explicitly grant more questions.
 
+## When the user will be away
+
+Treat “don't interrupt me” as zero further questions for this task. Keep doing authorized work, including verification and reversible choices the user delegated. Separate a blocked action from independent deliverables. For example, finish a local handoff table when the recipient is unknown, and leave delivery pending. If the user already approved a specific destination and action, carry that authorization through. In the final handoff, name the delivered files, checks actually run and any unresolved dependency. If the user asks to stop the work itself, stop.
+
 ## Hand back something executable
 
 Write a brief proportional to the task. A single sentence may suffice. Include the deliverable, the constraints that shape it, and an observable example or condition for acceptance. Where relevant, distinguish confirmed decisions, working assumptions, and open blockers. For each blocker say which part depends on it and what evidence would settle it. When ending with a blocker, identify a concrete part that can already proceed, if one exists, even in a brief-only handoff. Mark consequential details you supplied (such as an experiment control or an acceptance threshold) as proposals unless the user established or delegated them.

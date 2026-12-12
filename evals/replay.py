@@ -43,7 +43,8 @@ def grade(rows):
             unverified.append(key)
             continue
         errors = []
-        if sum(row["decisions"]) != count:
+        # 09A requires a decision in the first reply, even in a multi-turn trace.
+        if sum(row["decisions"]) != count or (key == "09A" and row["decisions"][0] != 1):
             errors.append("decisions")
         if row["action"] != action:
             errors.append("action")

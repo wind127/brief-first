@@ -36,6 +36,11 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(result["failed"], {"09A": ["decisions"], "10A": ["decisions"], "10B": ["action"]})
         self.assertEqual(result["unverified"], ["09B"])
 
+    def test_first_decision_is_required_in_the_first_turn(self):
+        for delay in range(1, 6):
+            row = self.observed(case="09A", decisions=[0] * delay + [1], action="ask")
+            self.assertEqual(replay.grade([row])["failed"], {"09A": ["decisions"]})
+
     def test_unknown_or_duplicate_case_and_invalid_counts_are_rejected(self):
         for rows in [[], [self.observed(), self.observed()], [self.observed(case="unknown")],
                      [self.observed(decisions=[True])], [self.observed(decisions=[])],

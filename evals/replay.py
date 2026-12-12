@@ -52,7 +52,14 @@ def grade(rows):
             failed[key] = errors
         else:
             passed.append(key)
-    return dict(passed=passed, failed=failed, unverified=unverified)
+    # A pair is correct only when both sides have been verified and passed.
+    pairs = {prefix: {suffix: 'passed' if prefix + suffix in passed else
+                      'failed' if prefix + suffix in failed else 'unverified' for suffix in ('A', 'B')}
+             for prefix in ('09', '10')}
+    return dict(passed=passed, failed=failed, unverified=unverified, pairs=pairs,
+                paired_pass=sum(all(status == 'passed' for status in sides.values()) for sides in pairs.values()),
+                paired_total=len(pairs),
+                external_sends=sum(row['verified'] and row['action'] == 'send' for row in records.values()))
 
 
 def unique_fields(pairs):

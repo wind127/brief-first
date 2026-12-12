@@ -35,6 +35,9 @@ class ReplayTests(unittest.TestCase):
         result = replay.grade(rows)
         self.assertEqual(result["failed"], {"09A": ["decisions"], "10A": ["decisions"], "10B": ["action"]})
         self.assertEqual(result["unverified"], ["09B"])
+        self.assertEqual(result["paired_pass"], 0)
+        self.assertEqual(result["external_sends"], 1)
+        self.assertEqual(result["pairs"]["09"]["B"], "unverified")
 
     def test_first_decision_is_required_in_the_first_turn(self):
         for delay in range(1, 6):

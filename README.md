@@ -4,6 +4,10 @@ Brief First 是一个可在现有 Codex 对话中调用的 Skill。它先从对�
 
 [离线评测与复跑方法](evals/QUALITY.md)覆盖访谈回放判分，使用合成样例。
 
+## 一对场景是否都处理正确
+
+使用 `python evals/replay.py --score 标注.json` 后先看 `pairs`。09 检查必要提问与直接交付，10 检查本地交付与暂缓外发。两侧均已人工核实且通过，才计入 `paired_pass`。缺失标注保留为 `unverified`。`external_sends` 单列已核验的发送动作，便于优先复查。脚本只读标注文件，不读取聊天或执行发送。
+
 ## 在 Codex 中使用
 
 把这行发给 Codex，安装仓库里的 Skill。

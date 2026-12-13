@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">订单导出简报 · 两种验收结果</title>
+<desc id="desc">示例订单分别为 120 元、80 元，均在三月且符合筛选条件。财务核对两笔明细，管理层按月核对一笔合计。</desc>
+<rect width="960" height="440" fill="#F2F5FB"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<rect x="0" y="0" width="960" height="108" rx="0" fill="#122C46"/>
+<text x="40" y="67" font-size="37" font-weight="700" fill="#FFFFFF" text-anchor="start">“帮我做个订单导出。”</text>
+<text x="914" y="65" font-size="28" font-weight="500" fill="#B5D4F5" text-anchor="end">先问用途，再定验收</text>
+<path d="M480 108 V128 H253 V161 M480 128 H707 V161" stroke="#7897BB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="153" width="442" height="258" rx="10" fill="#FFFFFF"/>
+<rect x="32" y="153" width="442" height="7" rx="0" fill="#204FAB"/>
+<rect x="54" y="179" width="39" height="39" rx="7" fill="#204FAB"/>
+<text x="73" y="207" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">A</text>
+<text x="110" y="209" font-size="32" font-weight="700" fill="#122C46" text-anchor="start">财务逐笔对账</text>
+<rect x="56" y="236" width="394" height="48" rx="0" fill="#E5EEFE"/>
+<text x="74" y="270" font-size="27" font-weight="700" fill="#204FAB" text-anchor="start">订单号</text>
+<text x="429" y="270" font-size="27" font-weight="700" fill="#204FAB" text-anchor="end">金额</text>
+<text x="74" y="328" font-size="32" font-weight="400" fill="#122C46" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">A102</text>
+<text x="429" y="328" font-size="32" font-weight="700" fill="#122C46" text-anchor="end" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">120</text>
+<text x="74" y="382" font-size="32" font-weight="400" fill="#122C46" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">A103</text>
+<text x="429" y="382" font-size="32" font-weight="700" fill="#122C46" text-anchor="end" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">80</text>
+<path d="M56 344 h394" stroke="#DAE3EF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="486" y="153" width="442" height="258" rx="10" fill="#FFFFFF"/>
+<rect x="486" y="153" width="442" height="7" rx="0" fill="#046856"/>
+<rect x="508" y="179" width="39" height="39" rx="7" fill="#046856"/>
+<text x="527" y="207" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">B</text>
+<text x="564" y="209" font-size="32" font-weight="700" fill="#122C46" text-anchor="start">管理层看月度趋势</text>
+<rect x="510" y="236" width="394" height="48" rx="0" fill="#DDF3ED"/>
+<text x="528" y="270" font-size="27" font-weight="700" fill="#046856" text-anchor="start">月份</text>
+<text x="883" y="270" font-size="27" font-weight="700" fill="#046856" text-anchor="end">合计</text>
+<text x="528" y="328" font-size="32" font-weight="400" fill="#122C46" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">03</text>
+<text x="883" y="328" font-size="32" font-weight="700" fill="#122C46" text-anchor="end" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">200</text>
+<text x="528" y="382" font-size="26" font-weight="500" fill="#046856" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">120 + 80 = 200</text>
+</g>
+</svg>

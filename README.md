@@ -1,29 +1,28 @@
-# Brief First
+# Brief First · 让 Codex 在开工前问对问题
 
-**同一句“做个订单导出”，财务要逐笔对账，管理层想看每月合计。** 如果 CSV 格式和下载入口早就定了，开工前最值得问的就是这份表拿来做什么。
+**“帮我做个订单导出。”同样两笔订单，导出一行算对，还是两行算对？**
 
-[![验收示例。三月两笔订单分别为 120 元和 80 元，财务版保留两行明细，按月汇总版只显示三月合计 200 元。](docs/images/order-brief.svg)](evals/README.md)
+用 Codex 写功能或设计实验时，让 Brief First 先读已有材料，只追问会改变结果的选择，再给出一份带验收样例的需求简报。默认一次问一项，最多三项，信息齐全就直接交付。
 
-Brief First 是一个 Codex Skill。它先读已有对话和材料，只追问会改变交付物或验收方式的决定，再把答案写成简报。**默认最多问三项，一次问一项。条件齐全就直接交付。**
+[![验收示例。三月两笔订单分别为 120 元和 80 元，财务版保留两行明细，按月汇总版只显示三月合计 200 元。](docs/images/order-brief.svg)](#两段对话示例)
 
-[安装与试用](#在-codex-中使用) · [看两段对话](#两段对话示例) · [查看 Skill 指令](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+[一键安装](#在-codex-中使用) · [看两段对话](#两段对话示例) · [查看 Skill 指令](skills/brief-first/SKILL.md) · [MIT](LICENSE)
 
 ## 在 Codex 中使用
 
-把这行发给 Codex，安装仓库里的 Skill。
+**一键安装 Prompt**　复制给 Codex。
 
 ```text
-$skill-installer 请安装 https://github.com/wind127/brief-first/tree/main/skills/brief-first
+$skill-installer 安装 https://github.com/wind127/brief-first/tree/main/skills/brief-first 并核对 SKILL.md，已有则保留。
 ```
 
-默认安装位置为 `~/.codex/skills/brief-first/`。安装后重启 Codex，在新对话里试试图中的场景。
+默认目录是 `~/.codex/skills/brief-first/`。也可以手动将 [brief-first 文件夹](skills/brief-first/)复制到 `~/.codex/skills/`。重启 Codex，在新对话中试试下面这句。
 
 ```text
-$brief-first 我们有订单表和下载按钮，格式固定为 CSV。
-帮我明确订单导出的需求，写一份带验收例子的简报。先不要写代码。
+$brief-first 我要做订单导出，已有订单表和下载按钮，格式固定为 CSV。最多问一题，给出验收示例，先别写代码。
 ```
 
-如果选择逐笔对账，可以接着说“财务要看当前筛选结果，每笔一行，只含订单号和金额”。若还要交给 Codex 实施，把“先不要写代码”换成“需求明确后直接实现”。
+值得问的是“这张表是给财务逐笔对账，还是给管理层看月度合计？”如果回答“财务要按当前筛选结果逐笔对账，只要订单号和金额”，用图中的数据验收，就应当看到 A102 和 A103 两行。想接着做，把“先别写代码”换成“需求明确后直接实现”。
 
 ## 两段对话示例
 

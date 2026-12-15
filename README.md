@@ -13,10 +13,18 @@
 **一键安装 Prompt**　复制给 Codex。
 
 ```text
-$skill-installer 安装 https://github.com/wind127/brief-first/tree/main/skills/brief-first 并核对 SKILL.md，已有则保留。
+按 https://github.com/wind127/brief-first 的 README 安装并验证 Skill，缺配置再问我，给我调用方式。
 ```
 
-默认目录是 `~/.codex/skills/brief-first/`。也可以手动将 [brief-first 文件夹](skills/brief-first/)复制到 `~/.codex/skills/`。重启 Codex，在新对话中试试下面这句。
+**安装与验收**　用 `skill-installer` 安装仓库里的 [skills/brief-first](skills/brief-first/)，或把这个文件夹完整复制到 Codex 的技能目录（默认 `~/.codex/skills/`）。已有同名目录时保留原件，先核对版本差异。安装时无需另配密钥，不读取项目资料。
+
+核对安装后的 `brief-first/SKILL.md` 中有 `name: brief-first`，返回安装路径。重启 Codex，在新对话输入 `$`，找到 `brief-first` 后，把自己的需求接在下面这行后面。若尚未重新加载，请明确告知还需重启验证。
+
+```text
+$brief-first 帮我把以下需求整理成可验收的简报，先别写代码。
+```
+
+**可选练习**　用上图的订单场景，看看它会问什么。
 
 ```text
 $brief-first 我要做订单导出，已有订单表和下载按钮，格式固定为 CSV。最多问一题，给出验收示例，先别写代码。

@@ -1,64 +1,64 @@
-# Brief First · 让 Codex 在开工前问对问题
+# Brief First · Ask the right question before writing code
 
-**“帮我做个订单导出。”同样两笔订单，导出一行算对，还是两行算对？**
+**“Export my orders.” If there are two orders, should the CSV have one row or two?**
 
-用 Codex 写功能或设计实验时，让 Brief First 先读已有材料，只追问会改变结果的选择，再给出一份带验收样例的需求简报。默认一次问一项，最多三项，信息齐全就直接交付。
+[简体中文](README.zh-CN.md) · [Install in Codex](#use-brief-first-in-codex) · [Sample conversations](#two-sample-conversations) · [Skill instructions](skills/brief-first/SKILL.md) · [MIT](LICENSE)
 
-[![验收示例。三月两笔订单分别为 120 元和 80 元，财务版保留两行明细，按月汇总版只显示三月合计 200 元。](docs/images/order-brief.svg)](#两段对话示例)
+Give Codex a feature request or an experiment to design. Brief First reads the material you already have, asks only about choices that would change the result, then writes a brief with an acceptance example. By default it asks one question at a time, up to three. If the requirements are clear, you get the brief straight away.
 
-[一键安装](#在-codex-中使用) · [看两段对话](#两段对话示例) · [查看 Skill 指令](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+[![Two March orders for ¥120 and ¥80. Finance gets two rows. A monthly summary shows a single March total of ¥200.](docs/images/order-brief.svg)](#two-sample-conversations)
 
-## 在 Codex 中使用
+## Use Brief First in Codex
 
-**一键安装 Prompt**　复制给 Codex。
-
-```text
-按 https://github.com/wind127/brief-first 的 README 安装并验证 Skill，缺配置再问我，给我调用方式。
-```
-
-**安装与验收**　用 `skill-installer` 安装仓库里的 [skills/brief-first](skills/brief-first/)，或把这个文件夹完整复制到 Codex 的技能目录（默认 `~/.codex/skills/`）。已有同名目录时保留原件，先核对版本差异。安装时无需另配密钥，不读取项目资料。
-
-核对安装后的 `brief-first/SKILL.md` 中有 `name: brief-first`，返回安装路径。重启 Codex，在新对话输入 `$`，找到 `brief-first` 后，把自己的需求接在下面这行后面。若尚未重新加载，请明确告知还需重启验证。
+**Paste this installation prompt into Codex.**
 
 ```text
-$brief-first 帮我把以下需求整理成可验收的简报，先别写代码。
+Install and verify the Skill using the README at https://github.com/wind127/brief-first. Ask only for missing settings and show me how to invoke it.
 ```
 
-**可选练习**　用上图的订单场景，看看它会问什么。
+Use `skill-installer` to install [skills/brief-first](skills/brief-first/) from this repository, or copy the entire folder to your Codex skills directory (default `~/.codex/skills/`). If a folder with the same name exists, keep it and compare the versions first. Installation requires no extra key or access to your project files.
+
+Check that the installed `brief-first/SKILL.md` contains `name: brief-first` and report the install path. Restart Codex, type `$` in a new chat and look for `brief-first`. If Codex hasn't reloaded the skill yet, tell the user that a restart is still needed to verify it. Append your request to this line.
 
 ```text
-$brief-first 我要做订单导出，已有订单表和下载按钮，格式固定为 CSV。最多问一题，给出验收示例，先别写代码。
+$brief-first Turn the following request into a brief with testable acceptance criteria. Hold off on writing code.
 ```
 
-值得问的是“这张表是给财务逐笔对账，还是给管理层看月度合计？”如果回答“财务要按当前筛选结果逐笔对账，只要订单号和金额”，用图中的数据验收，就应当看到 A102 和 A103 两行。想接着做，把“先别写代码”换成“需求明确后直接实现”。
+**Try the order example.** See which question Codex asks.
 
-## 两段对话示例
+```text
+$brief-first I need to export orders. We already have an orders table and a download button. The format is CSV. Ask at most one question and give me an acceptance example. Don't write code yet.
+```
 
-### 研究 · 设计消融实验
+A useful question is “Will finance reconcile individual orders, or will managers look at monthly totals?” If finance needs one row per order matching the current filters, with just the order ID and amount, the example above should produce two rows, A102 and A103. To continue straight into implementation, replace “Don't write code yet” with “Implement it once the requirements are clear.”
 
-> **你**　$brief-first 根据上面的论文草稿，给我一份消融实验简报。
+## Two sample conversations
+
+### Research · Design an ablation study
+
+> **You**　$brief-first Write an ablation study brief based on the paper draft above.
 >
-> **Codex**　草稿同时提到召回率和推理耗时。这次消融要检验哪项主张？
+> **Codex**　The draft mentions both recall and inference time. Which claim should this ablation test?
 >
-> **你**　检验重排序器能不能提高 Recall@10。
+> **You**　Whether the reranker improves Recall@10.
 >
-> **Codex**　用草稿中同一测试集和同一批候选结果，比较开启与关闭重排序时的 Recall@10。交付一张表，列出两组分数和差值。差值为零或负也照实报告。
+> **Codex**　Use the same test set and candidate results as in the draft. Compare Recall@10 with the reranker on and off. Deliver one table with both scores and the difference. Report the difference even if it's zero or negative.
 
-### 开发 · 已有验收条件
+### Development · The acceptance criteria are already clear
 
-> **你**　$brief-first 为订单导出写简报。财务需要按当前筛选条件下载 CSV，每笔订单一行，只含订单号和实付金额。
+> **You**　$brief-first Write a brief for exporting orders. Finance needs a CSV with the current filters applied, one row per order, and only the order ID and amount paid.
 >
-> **Codex**　交付按当前筛选条件导出的 CSV，列为“订单号”和“实付金额”。验收时准备三笔订单，让两笔符合筛选条件。导出的文件应有两行数据，对应订单号和金额都与这两笔订单一致。
+> **Codex**　Export the filtered orders to a CSV with “Order ID” and “Amount paid” columns. Test with three orders, two matching the filters. The export should contain two data rows with the exact IDs and amounts from those orders.
 
-## 什么时候停止提问
+## When the questions stop
 
-- **赶时间**时可以指定“最多问一题”。说“你决定”可委托当前选择，说“停止提问”会立即收束。用完额度，简报会列出能先做的部分和仍待决定的事项。
-- **暂时离开**时可以说“不要打扰我”。助手会继续已经授权的工作。例如交接表可以先写好，收件人未定就暂不发送。
+- **In a hurry?** Say “Ask at most one question.” Say “You decide” to delegate the current choice, or “Stop asking” to wrap up immediately. Once the question limit is reached, the brief separates work that can start now from decisions still open.
+- **Stepping away?** Say “Don't disturb me.” The assistant can continue work you've authorized. For instance, it can prepare a handoff sheet and wait to send it until the recipient is known.
 
-## 怎么检查它问得对不对
+## Evaluate the questions
 
-用[对照回放](evals/README.md)比较相同模型启用 Skill 前后的表现。提问上限由模型遵循，实际效果要在你使用的模型和任务上核实。
+Use [paired replays](evals/README.md) to compare the same model with and without the Skill. The model enforces the question limit itself, so check it on the models and tasks you use.
 
-使用 `python evals/replay.py --score 标注.json` 后先看 `pairs`。09 检查必要提问与直接交付，10 检查本地交付与暂缓外发。两侧均已人工核实且通过，才计入 `paired_pass`。缺失标注保留为 `unverified`。`external_sends` 单列已核验的发送动作，便于优先复查。脚本只读标注文件，不读取聊天或执行发送。
+Run `python evals/replay.py --score 标注.json` and look at `pairs` first. Case 09 covers when to ask and when to deliver immediately. Case 10 covers local delivery and holding off on an external send. A pair counts toward `paired_pass` only after both sides pass manual verification. Missing annotations stay `unverified`. The separate `external_sends` field lets you review verified sends first. The script only reads the annotation file. It never reads chats or sends anything.
 
-[离线评测与复跑方法](evals/QUALITY.md)使用合成标注，只检验评分器。
+The [offline evaluation and replay instructions](evals/QUALITY.md) use synthetic annotations to test the scorer alone.

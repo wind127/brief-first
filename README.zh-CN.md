@@ -2,7 +2,9 @@
 
 **“帮我做个订单导出。”同样两笔订单，导出一行算对，还是两行算对？**
 
-[English](README.md) · [一键安装](#在-codex-中使用) · [看两段对话](#两段对话示例) · [查看 Skill 指令](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+[English](README.md) · **简体中文** · [一键安装](#在-codex-中使用) · [看两段对话](#两段对话示例) · [查看 Skill 指令](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) [![target](https://img.shields.io/badge/target-Codex%20Skill-3265bc?style=flat-square)](skills/brief-first/SKILL.md) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/brief-first/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/brief-first/actions/workflows/quality.yml)
 
 用 Codex 写功能或设计实验时，让 Brief First 先读已有材料，只追问会改变结果的选择，再给出一份带验收样例的需求简报。默认一次问一项，最多三项，信息齐全就直接交付。
 

@@ -2,7 +2,9 @@
 
 **“Export my orders.” If there are two orders, should the CSV have one row or two?**
 
-[简体中文](README.zh-CN.md) · [Install in Codex](#use-brief-first-in-codex) · [Sample conversations](#two-sample-conversations) · [Skill instructions](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Install in Codex](#use-brief-first-in-codex) · [Sample conversations](#two-sample-conversations) · [Skill instructions](skills/brief-first/SKILL.md) · [MIT](LICENSE)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) [![target](https://img.shields.io/badge/target-Codex%20Skill-3265bc?style=flat-square)](skills/brief-first/SKILL.md) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/brief-first/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/brief-first/actions/workflows/quality.yml)
 
 Give Codex a feature request or an experiment to design. Brief First reads the material you already have, asks only about choices that would change the result, then writes a brief with an acceptance example. By default it asks one question at a time, up to three. If the requirements are clear, you get the brief straight away.
 

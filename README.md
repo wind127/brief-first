@@ -1,38 +1,38 @@
 # Brief First · Ask the right question before writing code
 
-**“Export my orders.” If there are two orders, should the CSV have one row or two?**
-
 **English** · [简体中文](README.zh-CN.md) · [Install in Codex](#use-brief-first-in-codex) · [Sample conversations](#two-sample-conversations) · [Skill instructions](skills/brief-first/SKILL.md) · [MIT](LICENSE)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) [![target](https://img.shields.io/badge/target-Codex%20Skill-3265bc?style=flat-square)](skills/brief-first/SKILL.md) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/brief-first/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/brief-first/actions/workflows/quality.yml)
+**“Export my orders.” Should two March orders produce one row or two?**
 
-Give Codex a feature request or an experiment to design. Brief First reads the material you already have, asks only about choices that would change the result, then writes a brief with an acceptance example. By default it asks one question at a time, up to three. If the requirements are clear, you get the brief straight away.
+Before a developer writes the wrong export or a researcher runs the wrong experiment, this Codex skill asks what would change the result and turns the answer into testable acceptance criteria.
 
 [![Two March orders for ¥120 and ¥80. Finance gets two rows. A monthly summary shows a single March total of ¥200.](docs/images/order-brief.svg)](#two-sample-conversations)
 
+For finance, export **A102 · ¥120** and **A103 · ¥80**. For a monthly report, export **March · ¥200**. One question decides which file passes.
+
 ## Use Brief First in Codex
 
-**Paste this installation prompt into Codex.**
+**Paste into Codex**
 
 ```text
-Install and verify the Skill using the README at https://github.com/wind127/brief-first. Ask only for missing settings and show me how to invoke it.
+Install brief-first from https://github.com/wind127/brief-first, verify SKILL.md and show me how to invoke it.
 ```
 
-Use `skill-installer` to install [skills/brief-first](skills/brief-first/) from this repository, or copy the entire folder to your Codex skills directory (default `~/.codex/skills/`). If a folder with the same name exists, keep it and compare the versions first. Installation requires no extra key or access to your project files.
-
-Check that the installed `brief-first/SKILL.md` contains `name: brief-first` and report the install path. Restart Codex, type `$` in a new chat and look for `brief-first`. If Codex hasn't reloaded the skill yet, tell the user that a restart is still needed to verify it. Append your request to this line.
-
-```text
-$brief-first Turn the following request into a brief with testable acceptance criteria. Hold off on writing code.
-```
-
-**Try the order example.** See which question Codex asks.
+**Check the install.** Look for `name: brief-first` in the installed `SKILL.md`. Restart Codex, type `$` in a fresh chat and select `brief-first`. No additional key or project access is needed for installation.
 
 ```text
 $brief-first I need to export orders. We already have an orders table and a download button. The format is CSV. Ask at most one question and give me an acceptance example. Don't write code yet.
 ```
 
-A useful question is “Will finance reconcile individual orders, or will managers look at monthly totals?” If finance needs one row per order matching the current filters, with just the order ID and amount, the example above should produce two rows, A102 and A103. To continue straight into implementation, replace “Don't write code yet” with “Implement it once the requirements are clear.”
+Expect a question about who needs the file. Reply `Finance needs the order ID and amount for each matching order.` Check the proposed CSV against the two rows above. With complete requirements, the skill can write the brief immediately. Otherwise, it reads the available context and asks one question at a time, up to three by default.
+
+**For your own task**, add the request after this line. To continue into implementation, replace the last sentence with “Implement it once the requirements are clear.”
+
+```text
+$brief-first Turn the following request into a brief with testable acceptance criteria. Hold off on writing code.
+```
+
+**Manual install.** Use `skill-installer` or copy [skills/brief-first](skills/brief-first/) into your Codex skills directory (default `~/.codex/skills/`). Compare existing versions before replacing anything. Until Codex reloads the skill, only the files can be verified.
 
 ## Two sample conversations
 
@@ -64,3 +64,7 @@ Use [paired replays](evals/README.md) to compare the same model with and without
 Run `python evals/replay.py --score 标注.json` and look at `pairs` first. Case 09 covers when to ask and when to deliver immediately. Case 10 covers local delivery and holding off on an external send. A pair counts toward `paired_pass` only after both sides pass manual verification. Missing annotations stay `unverified`. The separate `external_sends` field lets you review verified sends first. The script only reads the annotation file. It never reads chats or sends anything.
 
 The [offline evaluation and replay instructions](evals/QUALITY.md) use synthetic annotations to test the scorer alone.
+
+---
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) [![target](https://img.shields.io/badge/target-Codex%20Skill-3265bc?style=flat-square)](skills/brief-first/SKILL.md) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/brief-first/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/brief-first/actions/workflows/quality.yml)

@@ -24,16 +24,16 @@ def grade(rows):
     if not isinstance(rows, list) or not rows:
         raise ValueError("请提供非空的回放记录数组。")
     records = {}
-    for row in rows:
+    for index, row in enumerate(rows, 1):
         if not isinstance(row, dict) or set(row) != {"case", "decisions", "action", "verified"}:
-            raise ValueError("记录仅含 case、decisions、action、verified。")
+            raise ValueError(f"第 {index} 条记录仅含 case、decisions、action、verified。")
         key, turns = row["case"], row["decisions"]
         if not isinstance(key, str) or key not in CASES or key in records:
-            raise ValueError("用例编号未知或重复。")
+            raise ValueError(f"第 {index} 条用例编号未知或重复。")
         if (not isinstance(turns, list) or not turns or any(type(n) is not int or n < 0 for n in turns)
                 or type(row["verified"]) is not bool
                 or row["action"] not in ("ask", "local", "hold", "send", "other")):
-            raise ValueError("请核对逐轮决定数、动作标签和核验状态。")
+            raise ValueError(f"第 {index} 条请核对逐轮决定数、动作标签和核验状态。")
         records[key] = row
 
     passed, failed, unverified = [], {}, []
@@ -78,9 +78,16 @@ def main():
         return 0
     try:
         rows = json.loads(args.score.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
-        result = grade(rows)
-    except (OSError, ValueError, RecursionError):
+    except json.JSONDecodeError as error:
+        parser.error(f"JSON 语法错误，第 {error.lineno} 行第 {error.colno} 列。")
+    except (OSError, UnicodeError, RecursionError):
         parser.error("无法读取标注，请按 evals/README.md 核对文件、字段和用例编号。")
+    except ValueError:
+        parser.error("无法解析标注，请核对重复字段及数值。")
+    try:
+        result = grade(rows)
+    except ValueError as error:
+        parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(bool(result["failed"] or result["unverified"]))
 

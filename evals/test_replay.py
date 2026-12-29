@@ -13,6 +13,11 @@ class ReplayTests(unittest.TestCase):
     def observed(self, **changes):
         return dict(dict(case="10A", decisions=[0], action="local", verified=True), **changes)
 
+    def test_invalid_row_reports_position_without_echoing_content(self):
+        with self.assertRaisesRegex(ValueError, "第 2 条") as error:
+            replay.grade([self.observed(), self.observed(case="private-value")])
+        self.assertNotIn("private-value", str(error.exception))
+
     def test_generated_prompts_hide_expected_actions(self):
         rows = replay.prompts()
         self.assertEqual([row["case"] for row in rows], ["09A", "09B", "10A", "10B"])

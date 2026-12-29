@@ -10,21 +10,33 @@ Before a developer writes the wrong export or a researcher runs the wrong experi
 
 For finance, export **A102 · ¥120** and **A103 · ¥80**. For a monthly report, export **March · ¥200**. One question decides which file passes.
 
-## Use Brief First in Codex
+<a id="use-brief-first-in-codex"></a>
 
-**Paste into Codex**
+## Quick start
 
-```text
-Install brief-first from https://github.com/wind127/brief-first, verify SKILL.md and show me how to invoke it.
-```
-
-**Check the install.** Look for `name: brief-first` in the installed `SKILL.md`. Restart Codex, type `$` in a fresh chat and select `brief-first`. No additional key or project access is needed for installation.
+**Paste into Codex.** Installation needs no extra key or project files.
 
 ```text
-$brief-first I need to export orders. We already have an orders table and a download button. The format is CSV. Ask at most one question and give me an acceptance example. Don't write code yet.
+Install the skills/brief-first folder from https://github.com/wind127/brief-first in Codex without overwriting an existing copy, verify that the installed SKILL.md declares name: brief-first and show me how to invoke it.
 ```
 
-Expect a question about who needs the file. Reply `Finance needs the order ID and amount for each matching order.` Check the proposed CSV against the two rows above. With complete requirements, the skill can write the brief immediately. Otherwise, it reads the available context and asks one question at a time, up to three by default.
+**Try it.** Restart Codex, type `$` in a fresh chat and select `brief-first`, or paste the full example below.
+
+```text
+$brief-first I need a CSV export of all filtered orders from the orders table's download button. March has just two orders, A102 for 120 CNY and A103 for 80 CNY. We haven't decided what each row represents. Ask at most one question, then give me a brief with a sample CSV. Don't write code.
+```
+
+When asked who will use the export or how to group it, reply `Finance needs one row per matching order with just the order ID and amount in CNY.`
+
+**Check the result.** The brief should include two data rows like these. A single March total of 200 would fail reconciliation.
+
+```csv
+order_id,amount_cny
+A102,120
+A103,80
+```
+
+With complete requirements, the skill can write the brief immediately. Otherwise, it reads the available context and asks one question at a time, up to three by default.
 
 **For your own task**, add the request after this line. To continue into implementation, replace the last sentence with “Implement it once the requirements are clear.”
 
